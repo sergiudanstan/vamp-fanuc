@@ -179,8 +179,8 @@ if(VAMP_BUILD_WASM)
   include(EmscriptenBuild)
 
   if(NOT VAMP_WASM_ROBOT_MODULES)
-    set(VAMP_WASM_ROBOT_MODULES panda fetch ur5)
-    set(VAMP_WASM_ROBOT_STRUCTS Panda Fetch UR5)
+    set(VAMP_WASM_ROBOT_MODULES panda fetch ur5 lrmate200id)
+    set(VAMP_WASM_ROBOT_STRUCTS Panda Fetch UR5 LRMate200iD)
   endif()
 
   foreach(robot_name ROBOT_STRUCT IN ZIP_LISTS VAMP_WASM_ROBOT_MODULES VAMP_WASM_ROBOT_STRUCTS)
