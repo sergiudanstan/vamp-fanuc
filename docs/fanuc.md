@@ -52,6 +52,23 @@ spheres** displays the sphere positions returned by the WASM forward kinematics.
 Toggle **Include obstacle** to compare the same start and goal in a clear scene.
 The animation is a joint-space preview with a fixed playback duration.
 
+Shortcut scripts (no absolute paths; run from any directory):
+
+- `scripts/fanuc/build-wasm.sh` configures and builds `lrmate200id_wasm` with an
+  activated Emscripten SDK and stages it into `web/public/wasm/`.
+- `scripts/fanuc/build-native-smoke.sh` builds the native Python binding in
+  `build/native` and runs `scripts/fanuc_smoke.py` (set `PYTHON` to choose the
+  interpreter).
+- `npm run test:browser -- <url>` inside `web/` runs a headless Chrome smoke test
+  (Playwright) against a running `npm run preview` or `npm run dev` server. Set
+  `CHROME_PATH` to use a specific Chrome or Chromium binary.
+
+The `FANUC WASM demo to GitHub Pages` workflow
+(`.github/workflows/fanuc-pages.yml`) builds the WASM module from the checked-in
+header with Emscripten 4.0.23 and publishes `web/dist/` to GitHub Pages on every
+push to `fanuc-lrmate200id`. The demo uses relative asset paths, so the same
+build works locally and under the Pages sub-path.
+
 For static hosting, run `npm run build` inside `web/` after staging WASM.
 Serve the resulting `web/dist/` directory over HTTP(S) with the WASM MIME type
 `application/wasm`. The stage script also accepts a custom build output
@@ -89,3 +106,9 @@ enabled. VAMP checks motion using the Cricket kernel with resolution 32.
 The model uses the independent joint limits in ROS-Industrial's URDF.
 Controller-specific coupled limits, mesh-exact collision and time
 parameterization are outside this model.
+
+## Trademarks
+
+FANUC and LR Mate are trademarks of FANUC Corporation; this fork is an
+independent educational project not affiliated with or endorsed by FANUC or the
+Kavraki Lab.

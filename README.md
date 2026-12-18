@@ -205,6 +205,9 @@ This produces `{robot}_wasm.js` and `{robot}_wasm.wasm` files in `build-wasm/was
 
 See [FANUC build and demo instructions](docs/fanuc.md) for the native Python binding,
 WebAssembly module, browser demo, and model regeneration.
+Live demo: https://sergiudanstan.github.io/vamp-fanuc/
+
+FANUC and LR Mate are trademarks of FANUC Corporation; this fork is an independent educational project not affiliated with or endorsed by FANUC or the Kavraki Lab.
 
 ### Using Clang instead of GCC
 You can force the use of Clang instead of GCC for compiling VAMP by uncommenting the line at the bottom of the `pyproject.toml` (or setting the corresponding CMake variable for C++ builds):
