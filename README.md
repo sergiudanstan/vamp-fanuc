@@ -199,7 +199,12 @@ emcmake cmake -Bbuild-wasm -DCMAKE_BUILD_TYPE=Release -DVAMP_BUILD_WASM=ON -DVAM
 cmake --build build-wasm
 ```
 
-This produces `{robot}_wasm.js` and `{robot}_wasm.wasm` files in `build-wasm/wasm/` for each robot (by default: `panda`, `fetch`, `ur5`).
+This produces `{robot}_wasm.js` and `{robot}_wasm.wasm` files in `build-wasm/wasm/` for each robot (by default: `panda`, `fetch`, `ur5`, `lrmate200id`).
+
+### FANUC LR Mate 200iD
+
+See [FANUC build and demo instructions](docs/fanuc.md) for the native Python binding,
+WebAssembly module, browser demo, and model regeneration.
 
 ### Using Clang instead of GCC
 You can force the use of Clang instead of GCC for compiling VAMP by uncommenting the line at the bottom of the `pyproject.toml` (or setting the corresponding CMake variable for C++ builds):

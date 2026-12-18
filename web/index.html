@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FANUC LR Mate 200iD · VAMP</title>
+</head>
+<body>
+  <main>
+    <aside>
+      <p class="brand">VAMP / RRT-Connect</p>
+      <h1>FANUC<br>LR Mate 200iD</h1>
+      <p>Plan a six-joint path around the workcell obstacle.</p>
+      <div class="buttons">
+        <button id="plan" disabled>Plan path</button>
+        <button id="play" disabled>Play</button>
+        <button id="reset" disabled>Reset pose</button>
+      </div>
+      <label>Path progress <input id="progress" type="range" min="0" max="1000" value="0" disabled></label>
+      <label class="check"><input id="showSpheres" type="checkbox"> Show collision spheres</label>
+      <label class="check"><input id="showObstacle" type="checkbox" checked> Include obstacle</label>
+      <p id="status" role="status">Loading robot and planner…</p>
+      <a download="fanuc-license.txt">ROS-Industrial mesh license</a>
+    </aside>
+    <section id="viewport" aria-label="Interactive FANUC workcell"><p>Drag to orbit · Scroll to zoom</p></section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
