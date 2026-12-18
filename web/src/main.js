@@ -26,7 +26,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x17221e);
 const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 20);
 camera.up.set(0, 0, 1);
-camera.position.set(1.65, -1.65, 1.24);
+camera.position.set(-0.45, -2.0, 1.2);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 ui.viewport.append(renderer.domElement);
@@ -58,8 +58,9 @@ obstacleMesh.scale.setScalar(obstacle.radius);
 scene.add(obstacleMesh);
 
 const overlays = new THREE.Group();
+const overlayGeometry = new THREE.SphereGeometry(1, 10, 6);
 const overlayMaterial = new THREE.MeshBasicMaterial({
-  color: 0x77eee7, wireframe: true, transparent: true, opacity: 0.42, depthTest: false,
+  color: 0x77eee7, wireframe: true, transparent: true, opacity: 0.24, depthWrite: false,
 });
 overlays.visible = false;
 scene.add(overlays);
@@ -262,7 +263,7 @@ async function initialize() {
     if (obstacleMesh.visible) env.add_sphere(...obstacle.center, obstacle.radius);
     jointOrder = takeVector(wasm.get_joint_names()).map(name => joints.get(name));
     for (let i = 0; i < wasm.get_num_spheres(); i++) {
-      overlays.add(new THREE.Mesh(sphereGeometry, overlayMaterial));
+      overlays.add(new THREE.Mesh(overlayGeometry, overlayMaterial));
     }
     setPose(start);
     ui.plan.disabled = false;

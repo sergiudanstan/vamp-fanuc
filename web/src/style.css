@@ -3,7 +3,7 @@
 body { margin: 0; }
 main { display: grid; grid-template-columns: minmax(270px, 320px) 1fr; min-height: 100dvh; }
 aside { padding: clamp(20px, 4vw, 36px); border-right: 1px solid #34443d; }
-h1 { margin: 16px 0; font-size: clamp(28px, 4vw, 43px); line-height: 1.05; }
+h1 { margin: 16px 0; font-size: clamp(27px, 3.2vw, 36px); line-height: 1.05; }
 .brand { color: #f6ce55; font: 600 13px ui-monospace, monospace; }
 p, a { color: #bac9c2; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0; }
